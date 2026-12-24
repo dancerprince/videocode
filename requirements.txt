@@ -1,0 +1,17 @@
+# Video editing, compositing, and rendering
+moviepy>=2.0.0
+imageio>=2.34.0
+imageio-ffmpeg>=0.5.0
+opencv-python-headless>=4.9.0
+pillow>=10.0.0
+
+# Audio processing and speech-to-text timestamps
+pydub>=0.25.1
+soundfile>=0.12.1
+faster-whisper>=1.0.0
+
+# Numeric, DSP, and motion graphics / VFX support
+numpy>=1.26.0
+scipy>=1.12.0
+matplotlib>=3.8.0
+tqdm>=4.66.0

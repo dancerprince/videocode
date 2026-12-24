@@ -1,0 +1,20 @@
+# Local virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# Media assets and rendered outputs (keep folder structure via .gitkeep)
+RAW footage/*
+!RAW footage/.gitkeep
+Reference/*
+!Reference/.gitkeep
+export/*
+!export/.gitkeep
+
+# Temporary caches and build artifacts
+.cache/
+*.tmp
+*.temp
+*.log
+.DS_Store
+Thumbs.db
