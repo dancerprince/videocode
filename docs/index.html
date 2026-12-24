@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Video Editing Studio — dancerprince/videocode</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-2: #181f2e;
+      --border: #263044;
+      --border-hover: #3b4b6b;
+      --text: #e8edf7;
+      --muted: #93a1b8;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --radius: 12px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(34, 197, 94, 0.08), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    a { color: var(--accent-hover); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none !important;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-hover);
+      background: #1f283a;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-green {
+      background: var(--green-soft);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
+
+    .btn-green:hover:not(:disabled) {
+      background: rgba(34, 197, 94, 0.24);
+    }
+
+    .btn-danger {
+      background: transparent;
+      border-color: rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+      padding: 6px 9px;
+      font-size: 0.78rem;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--red-soft);
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 7px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .badge.connected {
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.35);
+      background: var(--green-soft);
+    }
+
+    .badge.connected .dot { background: var(--green); }
+
+    /* Info Banner */
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      margin-bottom: 24px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .notice strong { color: var(--text); }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .card-title h2 {
+      font-size: 1rem;
+      font-weight: 650;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .count-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .card-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 1.5px dashed var(--border-hover);
+      border-radius: 10px;
+      padding: 18px 14px;
+      text-align: center;
+      background: rgba(24, 31, 46, 0.55);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--accent-hover);
+      background: var(--accent-soft);
+    }
+
+    .dropzone p {
+      font-size: 0.85rem;
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+
+    .dropzone small {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .upload-progress {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .upload-progress.active { display: flex; }
+
+    .bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #0f141e;
+      overflow: hidden;
+    }
+
+    .bar > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #8b5cf6);
+      transition: width 0.2s ease;
+    }
+
+    /* File list */
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.82rem;
+    }
+
+    .file-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .file-name {
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-meta {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .file-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: rgba(15, 20, 30, 0.45);
+    }
+
+    .card-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: rgba(15, 20, 30, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Prompts Section */
+    .prompts-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .prompts-panel h3 {
+      font-size: 1rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .prompt-grid { grid-template-columns: 1fr; }
+    }
+
+    .prompt-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prompt-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .prompt-box-header span {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .prompt-text {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.5;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 13, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .modal.wide { max-width: 820px; }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 { font-size: 1rem; }
+
+    .modal-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .modal-body input[type="password"],
+    .modal-body input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .modal-body input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .modal-body video {
+      width: 100%;
+      max-height: 68vh;
+      border-radius: 10px;
+      background: #000;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #1a2232;
+      color: var(--text);
+      border: 1px solid var(--border-hover);
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 0.84rem;
+      box-shadow: var(--shadow);
+      transform: translateY(90px);
+      opacity: 0;
+      transition: all 0.22s ease;
+      z-index: 200;
+      max-width: 360px;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.error { border-color: rgba(239, 68, 68, 0.6); color: #fecaca; }
+    .toast.success { border-color: rgba(34, 197, 94, 0.55); color: #bbf7d0; }
+
+    .spin {
+      display: inline-block;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="23 7 16 12 23 17 23 7"></polygon>
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+          </svg>
+        </div>
+        <div>
+          <h1>AI Video Editing Studio</h1>
+          <p>
+            Repo:
+            <a href="https://github.com/dancerprince/videocode" target="_blank" rel="noopener">dancerprince/videocode</a>
+            · branch <code>main</code>
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="authBadge" class="badge" title="Read/download works without a token. Connect a token to upload or delete directly from this page.">
+          <span class="dot"></span>
+          <span id="authLabel">Read-only mode</span>
+        </span>
+        <button class="btn" id="refreshBtn" type="button">↻ Refresh</button>
+        <button class="btn btn-primary" id="tokenBtn" type="button">Connect GitHub Token</button>
+      </div>
+    </header>
+
+    <div class="notice">
+      <div>ℹ️</div>
+      <div>
+        <strong>How this page works:</strong> Browsing and downloading from <code>RAW footage/</code>, <code>Reference/</code>, and <code>export/</code> works immediately for everyone.
+        To <strong>upload directly from this page</strong>, click <strong>Connect GitHub Token</strong> and paste a fine-grained GitHub Personal Access Token with <code>Contents: Read and write</code> on <code>dancerprince/videocode</code> (stored only in your browser's <code>localStorage</code>).
+        For files larger than ~25 MB (GitHub caps repo files at 100 MB), use the folder's <em>Upload on GitHub</em> link, GitHub Releases, or upload directly in Antigravity chat.
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- RAW footage -->
+      <section class="card" data-folder="RAW footage">
+        <div class="card-header">
+          <div class="card-title">
+            <h2>🎬 RAW footage/ <span class="count-pill" id="count-raw">0</span></h2>
+            <span>Unedited clips, photos, screenshots, voiceovers</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="dropzone" id="drop-raw" role="button" tabindex="0" aria-label="Upload to RAW footage">
+            <p>Drop files here or click to upload</p>
+            <small>Videos, photos, audio · saved to <code>RAW footage/</code></small>
+            <input type="file" id="input-raw" multiple hidden />
+          </div>
+          <div class="upload-progress" id="progress-raw">
+            <span id="progress-text-raw">Uploading…</span>
+            <div class="bar"><div id="progress-bar-raw"></div></div>
+          </div>
+          <div class="file-list" id="list-raw">
+            <div class="empty-state">Loading files…</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span>Input media</span>
+          <a href="https://github.com/dancerprince/videocode/upload/main/RAW%20footage" target="_blank" rel="noopener">Upload on GitHub ↗</a>
+        </div>
+      </section>
+
+      <!-- Reference -->
+      <section class="card" data-folder="Reference">
+        <div class="card-header">
+          <div class="card-title">
+            <h2>✨ Reference/ <span class="count-pill" id="count-ref">0</span></h2>
+            <span>3–5 sample Reels, Shorts, or style references</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="dropzone" id="drop-ref" role="button" tabindex="0" aria-label="Upload to Reference">
+            <p>Drop style reels here or click to upload</p>
+            <small>MP4/MOV references · saved to <code>Reference/</code></small>
+            <input type="file" id="input-ref" multiple hidden />
+          </div>
+          <div class="upload-progress" id="progress-ref">
+            <span id="progress-text-ref">Uploading…</span>
+            <div class="bar"><div id="progress-bar-ref"></div></div>
+          </div>
+          <div class="file-list" id="list-ref">
+            <div class="empty-state">Loading files…</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span>Style guides</span>
+          <a href="https://github.com/dancerprince/videocode/upload/main/Reference" target="_blank" rel="noopener">Upload on GitHub ↗</a>
+        </div>
+      </section>
+
+      <!-- export -->
+      <section class="card" data-folder="export">
+        <div class="card-header">
+          <div class="card-title">
+            <h2>📦 export/ <span class="count-pill" id="count-export">0</span></h2>
+            <span>Finished rendered .mp4 outputs</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="file-list" id="list-export" style="max-height: 440px;">
+            <div class="empty-state">Loading exports…</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span>Rendered deliverables</span>
+          <a href="https://github.com/dancerprince/videocode/tree/main/export" target="_blank" rel="noopener">Open on GitHub ↗</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="prompts-panel">
+      <h3>📋 Playbook Prompts (Copy &amp; Paste into Antigravity)</h3>
+      <div class="prompt-grid">
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <span>Prompt #2 · Edit Video (Reference + VFX + SFX + B-Roll)</span>
+            <button class="btn btn-sm" type="button" data-copy="prompt2">Copy</button>
+          </div>
+          <div class="prompt-text" id="prompt2">Edit my video using the files I uploaded inside "RAW footage/" (videos, photos, and assets) and use the videos inside "Reference/" as my editing guide.
+
+1. Analyze Footage & References: Inspect all uploaded videos and photos in "RAW footage/" along with the speech/audio track, then study the pacing, transitions, typography, and visual style of my "Reference/" videos.
+2. Match Reference Style: Edit the video in the exact visual style and energy of the reference videos I provided, keeping everything clean, dynamic, and engaging with zero empty dead space.
+3. Smart Cuts & Timing: Trim silences, pauses, and retakes cleanly so the pacing stays tight and natural.
+4. Add VFX & SFX: Add clean VFX (motion graphics, text overlays, and animations matching the reference style) along with subtle, crisp SFX balanced properly below the main voice/audio.
+5. Add Well-Timed B-Roll: Source or generate relevant B-roll and visual overlays, and align their timing accurately with what is being spoken or shown at each moment.
+6. Verify Sync & Export: Check that all captions, VFX, B-roll, and SFX hit directly on time without audio/visual delay, preview frames to confirm quality, and export the final MP4 into the "export/" folder.</div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <span>Prompt #3 · Sync &amp; Fine-Tune Polish</span>
+            <button class="btn btn-sm" type="button" data-copy="prompt3">Copy</button>
+          </div>
+          <div class="prompt-text" id="prompt3">Review the exported video in "export/". Adjust any animation, B-roll, caption, or SFX timing that feels slightly early or late so everything hits right on the spoken beat, refine [mention any visual tweak you want], and re-export the updated MP4.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Token Modal -->
+  <div class="modal-backdrop" id="tokenModal" role="dialog" aria-modal="true" aria-labelledby="tokenModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="tokenModalTitle">Connect GitHub Token</h3>
+        <button class="btn btn-sm" type="button" data-close="tokenModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>
+          To upload or delete files directly from this page, create a
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained Personal Access Token</a>
+          scoped to <code>dancerprince/videocode</code> with <strong>Repository permissions → Contents: Read and write</strong>.
+        </p>
+        <p>Your token is saved <strong>only in your browser's localStorage</strong> and sent directly to <code>api.github.com</code>.</p>
+        <input type="password" id="tokenInput" placeholder="github_pat_... or ghp_..." autocomplete="off" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger" id="clearTokenBtn" type="button">Disconnect</button>
+        <button class="btn" type="button" data-close="tokenModal">Cancel</button>
+        <button class="btn btn-primary" id="saveTokenBtn" type="button">Save Token</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Preview Modal -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="modal wide">
+      <div class="modal-header">
+        <h3 id="previewTitle">Preview</h3>
+        <button class="btn btn-sm" type="button" data-close="previewModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <video id="previewVideo" controls playsinline></video>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-green" id="previewDownload" href="#" download>⬇ Download</a>
+        <button class="btn" type="button" data-close="previewModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const OWNER = "dancerprince";
+    const REPO = "videocode";
+    const BRANCH = "main";
+    const TOKEN_KEY = "videocode_gh_token";
+    const MAX_API_UPLOAD_MB = 25;
+    const GITHUB_FILE_LIMIT_MB = 100;
+
+    const FOLDERS = {
+      raw: { path: "RAW footage", listEl: "list-raw", countEl: "count-raw", dropEl: "drop-raw", inputEl: "input-raw", progEl: "progress-raw", progTextEl: "progress-text-raw", progBarEl: "progress-bar-raw" },
+      ref: { path: "Reference", listEl: "list-ref", countEl: "count-ref", dropEl: "drop-ref", inputEl: "input-ref", progEl: "progress-ref", progTextEl: "progress-text-ref", progBarEl: "progress-bar-ref" },
+      export: { path: "export", listEl: "list-export", countEl: "count-export" },
+    };
+
+    const VIDEO_EXTS = new Set(["mp4", "mov", "webm", "m4v", "mkv"]);
+
+    function getToken() {
+      return localStorage.getItem(TOKEN_KEY) || "";
+    }
+
+    function encodeRepoPath(path) {
+      return path.split("/").map(encodeURIComponent).join("/");
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes && bytes !== 0) return "";
+      if (bytes < 1024) return `${bytes} B`;
+      const units = ["KB", "MB", "GB"];
+      let v = bytes / 1024;
+      let i = 0;
+      while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
+      return `${v.toFixed(v >= 10 ? 1 : 2)} ${units[i]}`;
+    }
+
+    function showToast(msg, type = "") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = `toast show ${type}`;
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => { el.className = "toast"; }, 3600);
+    }
+
+    function updateAuthUI() {
+      const connected = Boolean(getToken());
+      const badge = document.getElementById("authBadge");
+      const label = document.getElementById("authLabel");
+      const btn = document.getElementById("tokenBtn");
+      badge.classList.toggle("connected", connected);
+      label.textContent = connected ? "Upload enabled" : "Read-only mode";
+      btn.textContent = connected ? "Token Connected" : "Connect GitHub Token";
+    }
+
+    function ghHeaders(extra = {}) {
+      const headers = {
+        Accept: "application/vnd.github+json",
+        ...extra,
+      };
+      const token = getToken();
+      if (token) headers.Authorization = `Bearer ${token}`;
+      return headers;
+    }
+
+    async function fetchFolder(key) {
+      const cfg = FOLDERS[key];
+      const listEl = document.getElementById(cfg.listEl);
+      const countEl = document.getElementById(cfg.countEl);
+
+      try {
+        const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodeRepoPath(cfg.path)}?ref=${encodeURIComponent(BRANCH)}&t=${Date.now()}`;
+        const res = await fetch(url, { headers: ghHeaders() });
+
+        if (!res.ok) {
+          if (res.status === 404) {
+            countEl.textContent = "0";
+            listEl.innerHTML = `<div class="empty-state">Folder is empty.</div>`;
+            return;
+          }
+          throw new Error(`GitHub API returned ${res.status}`);
+        }
+
+        const items = await res.json();
+        const files = (Array.isArray(items) ? items : [])
+          .filter(f => f.type === "file" && f.name !== ".gitkeep");
+
+        countEl.textContent = String(files.length);
+
+        if (files.length === 0) {
+          listEl.innerHTML = key === "export"
+            ? `<div class="empty-state">No rendered videos yet.<br>Once exported, <code>.mp4</code> files appear here for preview &amp; download.</div>`
+            : `<div class="empty-state">No files uploaded yet.</div>`;
+          return;
+        }
+
+        const hasToken = Boolean(getToken());
+        listEl.innerHTML = "";
+        for (const file of files) {
+          const ext = (file.name.split(".").pop() || "").toLowerCase();
+          const isVideo = VIDEO_EXTS.has(ext);
+          const rawUrl = file.download_url || `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${encodeRepoPath(file.path)}`;
+
+          const row = document.createElement("div");
+          row.className = "file-item";
+
+          const info = document.createElement("div");
+          info.className = "file-info";
+          const name = document.createElement("div");
+          name.className = "file-name";
+          name.textContent = file.name;
+          name.title = file.name;
+          const meta = document.createElement("div");
+          meta.className = "file-meta";
+          meta.textContent = formatBytes(file.size);
+          info.append(name, meta);
+
+          const actions = document.createElement("div");
+          actions.className = "file-actions";
+
+          if (isVideo) {
+            const playBtn = document.createElement("button");
+            playBtn.type = "button";
+            playBtn.className = "btn btn-sm";
+            playBtn.textContent = "▶";
+            playBtn.title = "Preview video";
+            playBtn.addEventListener("click", () => openPreview(file.name, rawUrl));
+            actions.appendChild(playBtn);
+          }
+
+          const dl = document.createElement("a");
+          dl.className = key === "export" ? "btn btn-sm btn-green" : "btn btn-sm";
+          dl.href = rawUrl;
+          dl.download = file.name;
+          dl.target = "_blank";
+          dl.rel = "noopener";
+          dl.textContent = "⬇";
+          dl.title = "Download";
+          actions.appendChild(dl);
+
+          if (hasToken) {
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn btn-danger";
+            delBtn.textContent = "✕";
+            delBtn.title = "Delete from GitHub";
+            delBtn.addEventListener("click", () => deleteFile(key, file));
+            actions.appendChild(delBtn);
+          }
+
+          row.append(info, actions);
+          listEl.appendChild(row);
+        }
+      } catch (err) {
+        listEl.innerHTML = `<div class="empty-state">Unable to load folder (${err.message}).</div>`;
+      }
+    }
+
+    async function refreshAll() {
+      const btn = document.getElementById("refreshBtn");
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spin">↻</span> Refreshing`;
+      await Promise.all([fetchFolder("raw"), fetchFolder("ref"), fetchFolder("export")]);
+      btn.disabled = false;
+      btn.textContent = "↻ Refresh";
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || "");
+          const comma = result.indexOf(",");
+          resolve(comma >= 0 ? result.slice(comma + 1) : result);
+        };
+        reader.onerror = () => reject(reader.error || new Error("Failed to read file"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function getExistingSha(repoPath) {
+      const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodeRepoPath(repoPath)}?ref=${encodeURIComponent(BRANCH)}`;
+      const res = await fetch(url, { headers: ghHeaders() });
+      if (res.ok) {
+        const data = await res.json();
+        return data.sha;
+      }
+      return undefined;
+    }
+
+    async function uploadFiles(key, fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+
+      if (!getToken()) {
+        showToast("Connect a GitHub Token first to upload from this page.", "error");
+        openModal("tokenModal");
+        return;
+      }
+
+      const cfg = FOLDERS[key];
+      const prog = document.getElementById(cfg.progEl);
+      const progText = document.getElementById(cfg.progTextEl);
+      const progBar = document.getElementById(cfg.progBarEl);
+      prog.classList.add("active");
+
+      let uploaded = 0;
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const sizeMB = file.size / (1024 * 1024);
+
+        if (sizeMB > GITHUB_FILE_LIMIT_MB) {
+          showToast(`${file.name} exceeds GitHub's 100 MB limit (${sizeMB.toFixed(1)} MB).`, "error");
+          continue;
+        }
+        if (sizeMB > MAX_API_UPLOAD_MB) {
+          showToast(`${file.name} is ${sizeMB.toFixed(1)} MB — browser API uploads may fail over ${MAX_API_UPLOAD_MB} MB.`, "error");
+        }
+
+        progText.textContent = `Uploading ${i + 1}/${files.length}: ${file.name} (${formatBytes(file.size)})…`;
+        progBar.style.width = `${Math.round(((i + 0.25) / files.length) * 100)}%`;
+
+        try {
+          const content = await fileToBase64(file);
+          const repoPath = `${cfg.path}/${file.name}`;
+          const sha = await getExistingSha(repoPath);
+          const payload = {
+            message: `Upload ${file.name} to ${cfg.path}/`,
+            content,
+            branch: BRANCH,
+          };
+          if (sha) payload.sha = sha;
+
+          const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodeRepoPath(repoPath)}`;
+          const res = await fetch(url, {
+            method: "PUT",
+            headers: ghHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify(payload),
+          });
+
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.message || `HTTP ${res.status}`);
+          }
+
+          uploaded++;
+          progBar.style.width = `${Math.round(((i + 1) / files.length) * 100)}%`;
+        } catch (err) {
+          showToast(`Failed to upload ${file.name}: ${err.message}`, "error");
+        }
+      }
+
+      setTimeout(() => {
+        prog.classList.remove("active");
+        progBar.style.width = "0%";
+      }, 600);
+
+      if (uploaded > 0) {
+        showToast(`Uploaded ${uploaded} file${uploaded === 1 ? "" : "s"} to ${cfg.path}/`, "success");
+        await fetchFolder(key);
+      }
+    }
+
+    async function deleteFile(key, file) {
+      if (!confirm(`Delete "${file.name}" from ${FOLDERS[key].path}/ on GitHub?`)) return;
+      try {
+        const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodeRepoPath(file.path)}`;
+        const res = await fetch(url, {
+          method: "DELETE",
+          headers: ghHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({
+            message: `Delete ${file.name} from ${FOLDERS[key].path}/`,
+            sha: file.sha,
+            branch: BRANCH,
+          }),
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.message || `HTTP ${res.status}`);
+        }
+        showToast(`Deleted ${file.name}`, "success");
+        await fetchFolder(key);
+      } catch (err) {
+        showToast(`Delete failed: ${err.message}`, "error");
+      }
+    }
+
+    function wireDropzone(key) {
+      const cfg = FOLDERS[key];
+      const drop = document.getElementById(cfg.dropEl);
+      const input = document.getElementById(cfg.inputEl);
+
+      drop.addEventListener("click", () => input.click());
+      drop.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); }
+      });
+      input.addEventListener("change", () => {
+        uploadFiles(key, input.files);
+        input.value = "";
+      });
+      ["dragenter", "dragover"].forEach(evt => {
+        drop.addEventListener(evt, (e) => {
+          e.preventDefault();
+          drop.classList.add("dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach(evt => {
+        drop.addEventListener(evt, (e) => {
+          e.preventDefault();
+          drop.classList.remove("dragover");
+        });
+      });
+      drop.addEventListener("drop", (e) => {
+        uploadFiles(key, e.dataTransfer?.files);
+      });
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.remove("open");
+      if (id === "previewModal") {
+        const video = document.getElementById("previewVideo");
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      }
+    }
+
+    function openPreview(name, rawUrl) {
+      document.getElementById("previewTitle").textContent = name;
+      const video = document.getElementById("previewVideo");
+      video.src = rawUrl;
+      const dl = document.getElementById("previewDownload");
+      dl.href = rawUrl;
+      dl.download = name;
+      openModal("previewModal");
+    }
+
+    // Event bindings
+    document.getElementById("refreshBtn").addEventListener("click", refreshAll);
+    document.getElementById("tokenBtn").addEventListener("click", () => {
+      document.getElementById("tokenInput").value = getToken();
+      openModal("tokenModal");
+    });
+
+    document.getElementById("saveTokenBtn").addEventListener("click", () => {
+      const val = document.getElementById("tokenInput").value.trim();
+      if (!val) {
+        showToast("Paste a GitHub Personal Access Token first.", "error");
+        return;
+      }
+      localStorage.setItem(TOKEN_KEY, val);
+      updateAuthUI();
+      closeModal("tokenModal");
+      showToast("GitHub token saved locally in this browser.", "success");
+      refreshAll();
+    });
+
+    document.getElementById("clearTokenBtn").addEventListener("click", () => {
+      localStorage.removeItem(TOKEN_KEY);
+      document.getElementById("tokenInput").value = "";
+      updateAuthUI();
+      closeModal("tokenModal");
+      showToast("Token removed. Switched back to read-only mode.");
+      refreshAll();
+    });
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach(bd => {
+      bd.addEventListener("click", (e) => {
+        if (e.target === bd) closeModal(bd.id);
+      });
+    });
+
+    document.querySelectorAll("[data-copy]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const text = document.getElementById(btn.dataset.copy).textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("Prompt copied to clipboard.", "success");
+        } catch {
+          showToast("Could not copy automatically — select text and copy.", "error");
+        }
+      });
+    });
+
+    wireDropzone("raw");
+    wireDropzone("ref");
+    updateAuthUI();
+    refreshAll();
+  </script>
+</body>
+</html>
