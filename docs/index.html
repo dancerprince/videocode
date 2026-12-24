@@ -26,11 +26,7 @@
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
@@ -46,530 +42,232 @@
     a { color: var(--accent-hover); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 20px 64px;
-    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
 
-    /* Header */
     header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .brand { display: flex; align-items: center; gap: 14px; }
 
     .logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
+      width: 42px; height: 42px; border-radius: 11px;
       background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
-      flex-shrink: 0;
+      display: grid; place-items: center;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35); flex-shrink: 0;
     }
 
-    .brand h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { font-size: 0.85rem; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    .brand p {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 9px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      text-decoration: none !important;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px;
+      border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-size: 0.85rem; font-weight: 500; cursor: pointer;
+      transition: all 0.15s ease; text-decoration: none !important; white-space: nowrap;
     }
-
-    .btn:hover:not(:disabled) {
-      border-color: var(--border-hover);
-      background: #1f283a;
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .btn-green {
-      background: var(--green-soft);
-      border-color: rgba(34, 197, 94, 0.35);
-      color: #86efac;
-    }
-
-    .btn-green:hover:not(:disabled) {
-      background: rgba(34, 197, 94, 0.24);
-    }
-
+    .btn:hover:not(:disabled) { border-color: var(--border-hover); background: #1f283a; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-green { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.35); color: #86efac; }
+    .btn-green:hover:not(:disabled) { background: rgba(34, 197, 94, 0.24); }
     .btn-danger {
-      background: transparent;
-      border-color: rgba(239, 68, 68, 0.3);
-      color: #fca5a5;
-      padding: 6px 9px;
-      font-size: 0.78rem;
+      background: transparent; border-color: rgba(239, 68, 68, 0.3); color: #fca5a5;
+      padding: 6px 9px; font-size: 0.78rem;
     }
-
-    .btn-danger:hover:not(:disabled) {
-      background: var(--red-soft);
-      border-color: rgba(239, 68, 68, 0.5);
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      border-radius: 7px;
-    }
+    .btn-danger:hover:not(:disabled) { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.5); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 7px; }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
     }
-
-    .badge .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--amber);
-    }
-
-    .badge.connected {
-      color: #86efac;
-      border-color: rgba(34, 197, 94, 0.35);
-      background: var(--green-soft);
-    }
-
+    .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+    .badge.connected { color: #86efac; border-color: rgba(34, 197, 94, 0.35); background: var(--green-soft); }
     .badge.connected .dot { background: var(--green); }
 
-    /* Info Banner */
     .notice {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 13px 16px;
-      margin-bottom: 24px;
-      font-size: 0.85rem;
-      color: var(--muted);
+      display: flex; align-items: flex-start; gap: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 3px solid var(--accent); border-radius: var(--radius);
+      padding: 13px 16px; margin-bottom: 16px; font-size: 0.84rem; color: var(--muted);
     }
-
     .notice strong { color: var(--text); }
 
-    /* Main Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      margin-bottom: 28px;
+    .options-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 10px 14px; margin-bottom: 20px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .options-bar label {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text);
+    }
+    .options-bar input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; }
+    .perf-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.75rem; padding: 3px 9px; border-radius: 999px;
+      background: var(--accent-soft); color: #c7d2fe; border: 1px solid rgba(99, 102, 241, 0.35);
     }
 
-    @media (max-width: 980px) {
-      .grid { grid-template-columns: 1fr; }
+    .grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px; margin-bottom: 28px;
     }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow);
     }
-
     .card-header {
-      padding: 16px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      padding: 16px 18px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-
-    .card-title {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .card-title h2 {
-      font-size: 1rem;
-      font-weight: 650;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .card-title span {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
+    .card-title { display: flex; flex-direction: column; gap: 2px; }
+    .card-title h2 { font-size: 1rem; font-weight: 650; display: flex; align-items: center; gap: 8px; }
+    .card-title span { font-size: 0.78rem; color: var(--muted); }
     .count-pill {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
+      font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
     }
+    .card-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
 
-    .card-body {
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      flex: 1;
-    }
-
-    /* Dropzone */
     .dropzone {
-      border: 1.5px dashed var(--border-hover);
-      border-radius: 10px;
-      padding: 18px 14px;
-      text-align: center;
-      background: rgba(24, 31, 46, 0.55);
-      cursor: pointer;
-      transition: all 0.15s ease;
+      border: 1.5px dashed var(--border-hover); border-radius: 10px;
+      padding: 18px 14px; text-align: center; background: rgba(24, 31, 46, 0.55);
+      cursor: pointer; transition: all 0.15s ease;
     }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent-hover); background: var(--accent-soft); }
+    .dropzone p { font-size: 0.85rem; color: var(--text); font-weight: 500; margin-bottom: 3px; }
+    .dropzone small { font-size: 0.75rem; color: var(--muted); }
 
-    .dropzone:hover,
-    .dropzone.dragover {
-      border-color: var(--accent-hover);
-      background: var(--accent-soft);
+    /* Upload queue */
+    .upload-queue {
+      display: none; flex-direction: column; gap: 8px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 11px 12px; font-size: 0.78rem;
     }
-
-    .dropzone p {
-      font-size: 0.85rem;
-      color: var(--text);
-      font-weight: 500;
-      margin-bottom: 3px;
+    .upload-queue.active { display: flex; }
+    .queue-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      color: var(--text); font-weight: 600;
     }
-
-    .dropzone small {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .upload-progress {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-    }
-
-    .upload-progress.active { display: flex; }
-
-    .bar {
-      width: 100%;
-      height: 6px;
-      border-radius: 999px;
-      background: #0f141e;
-      overflow: hidden;
-    }
-
+    .bar { width: 100%; height: 6px; border-radius: 999px; background: #0d121b; overflow: hidden; }
     .bar > div {
-      height: 100%;
-      width: 0%;
+      height: 100%; width: 0%;
       background: linear-gradient(90deg, var(--accent), #8b5cf6);
-      transition: width 0.2s ease;
+      transition: width 0.15s linear;
     }
+    .bar.done > div { background: var(--green); }
+    .bar.error > div { background: var(--red); }
+
+    .queue-items { display: flex; flex-direction: column; gap: 6px; max-height: 165px; overflow-y: auto; }
+    .queue-item {
+      display: flex; flex-direction: column; gap: 3px;
+      padding: 6px 8px; border-radius: 7px; background: rgba(11, 14, 20, 0.65);
+      border: 1px solid var(--border);
+    }
+    .queue-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .queue-item-name {
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      color: var(--text); font-weight: 500; flex: 1;
+    }
+    .queue-status { font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+    .queue-status.ok { color: #86efac; }
+    .queue-status.warn { color: #fcd34d; }
+    .queue-status.err { color: #fca5a5; }
+    .retry-row { display: none; justify-content: flex-end; gap: 8px; }
+    .retry-row.show { display: flex; }
 
     /* File list */
-    .file-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 360px;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
-
+    .file-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; padding-right: 2px; }
     .file-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.82rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 9px; font-size: 0.82rem;
     }
-
-    .file-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .file-name {
-      font-weight: 500;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .file-meta {
-      font-size: 0.73rem;
-      color: var(--muted);
-    }
-
-    .file-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
+    .file-info { min-width: 0; flex: 1; }
+    .file-name { font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .file-meta { font-size: 0.73rem; color: var(--muted); }
+    .file-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .empty-state {
-      text-align: center;
-      padding: 24px 12px;
-      color: var(--muted);
-      font-size: 0.82rem;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: rgba(15, 20, 30, 0.45);
+      text-align: center; padding: 24px 12px; color: var(--muted); font-size: 0.82rem;
+      border: 1px solid var(--border); border-radius: 9px; background: rgba(15, 20, 30, 0.45);
     }
-
     .card-footer {
-      padding: 12px 18px;
-      border-top: 1px solid var(--border);
-      background: rgba(15, 20, 30, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.76rem;
-      color: var(--muted);
+      padding: 12px 18px; border-top: 1px solid var(--border); background: rgba(15, 20, 30, 0.45);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.76rem; color: var(--muted);
     }
 
-    /* Prompts Section */
+    /* Prompts */
     .prompts-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow);
     }
-
-    .prompts-panel h3 {
-      font-size: 1rem;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .prompt-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    @media (max-width: 820px) {
-      .prompt-grid { grid-template-columns: 1fr; }
-    }
-
+    .prompts-panel h3 { font-size: 1rem; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .prompt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 820px) { .prompt-grid { grid-template-columns: 1fr; } }
     .prompt-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
     }
-
-    .prompt-box-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .prompt-box-header span {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
+    .prompt-box-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .prompt-box-header span { font-size: 0.82rem; font-weight: 600; color: var(--text); }
     .prompt-text {
-      font-size: 0.78rem;
-      color: var(--muted);
-      white-space: pre-wrap;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      line-height: 1.5;
+      font-size: 0.78rem; color: var(--muted); white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; line-height: 1.5;
     }
 
-    /* Modal */
+    /* Modals */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 8, 13, 0.78);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
+      position: fixed; inset: 0; background: rgba(5, 8, 13, 0.78); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
     }
-
     .modal-backdrop.open { display: flex; }
-
     .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      width: 100%;
-      max-width: 520px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      width: 100%; max-width: 520px; box-shadow: var(--shadow); overflow: hidden;
     }
-
     .modal.wide { max-width: 820px; }
-
     .modal-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
     }
-
     .modal-header h3 { font-size: 1rem; }
-
     .modal-body {
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      font-size: 0.86rem;
-      color: var(--muted);
+      padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;
+      font-size: 0.86rem; color: var(--muted);
     }
-
-    .modal-body input[type="password"],
-    .modal-body input[type="text"] {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.88rem;
+    .modal-body input[type="password"], .modal-body input[type="text"] {
+      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.88rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-
-    .modal-body input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .modal-body video {
-      width: 100%;
-      max-height: 68vh;
-      border-radius: 10px;
-      background: #000;
-    }
-
+    .modal-body input:focus { outline: none; border-color: var(--accent); }
+    .modal-body video { width: 100%; max-height: 68vh; border-radius: 10px; background: #000; }
     .modal-footer {
-      padding: 14px 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
+      padding: 14px 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: flex-end; gap: 8px;
     }
 
     /* Toast */
     .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: #1a2232;
-      color: var(--text);
-      border: 1px solid var(--border-hover);
-      border-radius: 10px;
-      padding: 11px 16px;
-      font-size: 0.84rem;
-      box-shadow: var(--shadow);
-      transform: translateY(90px);
-      opacity: 0;
-      transition: all 0.22s ease;
-      z-index: 200;
-      max-width: 360px;
+      position: fixed; bottom: 22px; right: 22px; background: #1a2232; color: var(--text);
+      border: 1px solid var(--border-hover); border-radius: 10px; padding: 11px 16px;
+      font-size: 0.84rem; box-shadow: var(--shadow); transform: translateY(90px);
+      opacity: 0; transition: all 0.22s ease; z-index: 200; max-width: 390px;
     }
-
     .toast.show { transform: translateY(0); opacity: 1; }
     .toast.error { border-color: rgba(239, 68, 68, 0.6); color: #fecaca; }
     .toast.success { border-color: rgba(34, 197, 94, 0.55); color: #bbf7d0; }
 
-    .spin {
-      display: inline-block;
-      animation: spin 0.9s linear infinite;
-    }
+    .spin { display: inline-block; animation: spin 0.9s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
@@ -604,12 +302,18 @@
     </header>
 
     <div class="notice">
-      <div>ℹ️</div>
+      <div>⚡</div>
       <div>
-        <strong>How this page works:</strong> Browsing and downloading from <code>RAW footage/</code>, <code>Reference/</code>, and <code>export/</code> works immediately for everyone.
-        To <strong>upload directly from this page</strong>, click <strong>Connect GitHub Token</strong> and paste a fine-grained GitHub Personal Access Token with <code>Contents: Read and write</code> on <code>dancerprince/videocode</code> (stored only in your browser's <code>localStorage</code>).
-        For files larger than ~25 MB (GitHub caps repo files at 100 MB), use the folder's <em>Upload on GitHub</em> link, GitHub Releases, or upload directly in Antigravity chat.
+        <strong>Fast Atomic Uploader:</strong> Multiple files now upload <strong>in parallel (3× concurrent)</strong> as Git Blobs with live byte-level progress, automatic retry on network hiccups, and <strong>one single atomic commit per batch</strong> (eliminates 409 SHA conflicts and speeds up uploads significantly). GitHub caps individual files at 100 MB.
       </div>
+    </div>
+
+    <div class="options-bar">
+      <label title="Resize oversized JPEG/PNG photos to max 2160px @ 92% quality in-browser before uploading. Videos are never touched.">
+        <input type="checkbox" id="optimizePhotosToggle" />
+        <span>Speed boost: compress large photos (&gt; 3 MB, max 2160px · videos untouched)</span>
+      </label>
+      <span class="perf-pill">3× Parallel · Auto-Retry (3×) · Single Atomic Commit</span>
     </div>
 
     <div class="grid">
@@ -623,13 +327,21 @@
         </div>
         <div class="card-body">
           <div class="dropzone" id="drop-raw" role="button" tabindex="0" aria-label="Upload to RAW footage">
-            <p>Drop files here or click to upload</p>
-            <small>Videos, photos, audio · saved to <code>RAW footage/</code></small>
+            <p>Drop multiple files or click to upload</p>
+            <small>Parallel upload · saved to <code>RAW footage/</code></small>
             <input type="file" id="input-raw" multiple hidden />
           </div>
-          <div class="upload-progress" id="progress-raw">
-            <span id="progress-text-raw">Uploading…</span>
-            <div class="bar"><div id="progress-bar-raw"></div></div>
+          <div class="upload-queue" id="queue-raw">
+            <div class="queue-header">
+              <span id="queue-title-raw">Uploading…</span>
+              <span id="queue-pct-raw">0%</span>
+            </div>
+            <div class="bar" id="queue-bar-wrap-raw"><div id="queue-bar-raw"></div></div>
+            <div class="queue-items" id="queue-items-raw"></div>
+            <div class="retry-row" id="retry-row-raw">
+              <button class="btn btn-sm btn-primary" type="button" id="retry-btn-raw">↻ Retry Failed</button>
+              <button class="btn btn-sm" type="button" id="dismiss-btn-raw">Dismiss</button>
+            </div>
           </div>
           <div class="file-list" id="list-raw">
             <div class="empty-state">Loading files…</div>
@@ -652,12 +364,20 @@
         <div class="card-body">
           <div class="dropzone" id="drop-ref" role="button" tabindex="0" aria-label="Upload to Reference">
             <p>Drop style reels here or click to upload</p>
-            <small>MP4/MOV references · saved to <code>Reference/</code></small>
+            <small>Parallel upload · saved to <code>Reference/</code></small>
             <input type="file" id="input-ref" multiple hidden />
           </div>
-          <div class="upload-progress" id="progress-ref">
-            <span id="progress-text-ref">Uploading…</span>
-            <div class="bar"><div id="progress-bar-ref"></div></div>
+          <div class="upload-queue" id="queue-ref">
+            <div class="queue-header">
+              <span id="queue-title-ref">Uploading…</span>
+              <span id="queue-pct-ref">0%</span>
+            </div>
+            <div class="bar" id="queue-bar-wrap-ref"><div id="queue-bar-ref"></div></div>
+            <div class="queue-items" id="queue-items-ref"></div>
+            <div class="retry-row" id="retry-row-ref">
+              <button class="btn btn-sm btn-primary" type="button" id="retry-btn-ref">↻ Retry Failed</button>
+              <button class="btn btn-sm" type="button" id="dismiss-btn-ref">Dismiss</button>
+            </div>
           </div>
           <div class="file-list" id="list-ref">
             <div class="empty-state">Loading files…</div>
@@ -678,7 +398,7 @@
           </div>
         </div>
         <div class="card-body">
-          <div class="file-list" id="list-export" style="max-height: 440px;">
+          <div class="file-list" id="list-export" style="max-height: 460px;">
             <div class="empty-state">Loading exports…</div>
           </div>
         </div>
@@ -694,7 +414,7 @@
       <div class="prompt-grid">
         <div class="prompt-box">
           <div class="prompt-box-header">
-            <span>Prompt #2 · Edit Video (Reference + VFX + SFX + B-Roll)</span>
+            <span>Prompt #2 · Edit Video (Lyrics Behind Subject)</span>
             <button class="btn btn-sm" type="button" data-copy="prompt2">Copy</button>
           </div>
           <div class="prompt-text" id="prompt2">Edit my video using the files I uploaded inside "RAW footage/" (videos, photos, and assets) and use the videos inside "Reference/" as my editing guide.
@@ -702,9 +422,8 @@
 1. Analyze Footage & References: Inspect all uploaded videos and photos in "RAW footage/" along with the speech/audio track, then study the pacing, transitions, typography, and visual style of my "Reference/" videos.
 2. Match Reference Style: Edit the video in the exact visual style and energy of the reference videos I provided, keeping everything clean, dynamic, and engaging with zero empty dead space.
 3. Smart Cuts & Timing: Trim silences, pauses, and retakes cleanly so the pacing stays tight and natural.
-4. Add VFX & SFX: Add clean VFX (motion graphics, text overlays, and animations matching the reference style) along with subtle, crisp SFX balanced properly below the main voice/audio.
-5. Add Well-Timed B-Roll: Source or generate relevant B-roll and visual overlays, and align their timing accurately with what is being spoken or shown at each moment.
-6. Verify Sync & Export: Check that all captions, VFX, B-roll, and SFX hit directly on time without audio/visual delay, preview frames to confirm quality, and export the final MP4 into the "export/" folder.</div>
+4. Add VFX & SFX (Lyrics Behind Subject): Segment the subject into a clean foreground cutout and place all lyrics/captions/kinetic typography BEHIND the subject with crisp glow and balanced SFX below the main voice/audio.
+5. Verify Sync & Export: Check that all captions, VFX, and SFX hit directly on time, inspect frames to confirm lyrics stay behind the subject, and export the final MP4 into the "export/" folder.</div>
         </div>
 
         <div class="prompt-box">
@@ -712,7 +431,7 @@
             <span>Prompt #3 · Sync &amp; Fine-Tune Polish</span>
             <button class="btn btn-sm" type="button" data-copy="prompt3">Copy</button>
           </div>
-          <div class="prompt-text" id="prompt3">Review the exported video in "export/". Adjust any animation, B-roll, caption, or SFX timing that feels slightly early or late so everything hits right on the spoken beat, refine [mention any visual tweak you want], and re-export the updated MP4.</div>
+          <div class="prompt-text" id="prompt3">Review the exported video in "export/". Adjust any animation, B-roll, caption, or SFX timing that feels slightly early or late so everything hits right on the spoken beat, keep all lyrics behind the subject cutout, refine [mention any visual tweak you want], and re-export the updated MP4.</div>
         </div>
       </div>
     </section>
@@ -765,32 +484,36 @@
     const OWNER = "dancerprince";
     const REPO = "videocode";
     const BRANCH = "main";
+    const API_BASE = `https://api.github.com/repos/${OWNER}/${REPO}`;
     const TOKEN_KEY = "videocode_gh_token";
-    const MAX_API_UPLOAD_MB = 25;
-    const GITHUB_FILE_LIMIT_MB = 100;
+    const OPTIMIZE_KEY = "videocode_optimize_photos";
+
+    const CONCURRENCY = 3;
+    const MAX_RETRIES = 3;
+    const GITHUB_FILE_LIMIT_BYTES = 100 * 1024 * 1024;
+    const OPTIMIZE_THRESHOLD_BYTES = 3 * 1024 * 1024;
+    const OPTIMIZE_MAX_DIM = 2160;
+    const VIDEO_EXTS = new Set(["mp4", "mov", "webm", "m4v", "mkv"]);
+    const IMAGE_EXTS = new Set(["jpg", "jpeg", "png", "webp"]);
 
     const FOLDERS = {
-      raw: { path: "RAW footage", listEl: "list-raw", countEl: "count-raw", dropEl: "drop-raw", inputEl: "input-raw", progEl: "progress-raw", progTextEl: "progress-text-raw", progBarEl: "progress-bar-raw" },
-      ref: { path: "Reference", listEl: "list-ref", countEl: "count-ref", dropEl: "drop-ref", inputEl: "input-ref", progEl: "progress-ref", progTextEl: "progress-text-ref", progBarEl: "progress-bar-ref" },
+      raw: { path: "RAW footage", listEl: "list-raw", countEl: "count-raw", dropEl: "drop-raw", inputEl: "input-raw", queueEl: "queue-raw", titleEl: "queue-title-raw", pctEl: "queue-pct-raw", barEl: "queue-bar-raw", barWrapEl: "queue-bar-wrap-raw", itemsEl: "queue-items-raw", retryRowEl: "retry-row-raw", retryBtnEl: "retry-btn-raw", dismissBtnEl: "dismiss-btn-raw" },
+      ref: { path: "Reference", listEl: "list-ref", countEl: "count-ref", dropEl: "drop-ref", inputEl: "input-ref", queueEl: "queue-ref", titleEl: "queue-title-ref", pctEl: "queue-pct-ref", barEl: "queue-bar-ref", barWrapEl: "queue-bar-wrap-ref", itemsEl: "queue-items-ref", retryRowEl: "retry-row-ref", retryBtnEl: "retry-btn-ref", dismissBtnEl: "dismiss-btn-ref" },
       export: { path: "export", listEl: "list-export", countEl: "count-export" },
     };
 
-    const VIDEO_EXTS = new Set(["mp4", "mov", "webm", "m4v", "mkv"]);
+    const failedQueue = { raw: [], ref: [] };
+    const isUploading = { raw: false, ref: false };
 
-    function getToken() {
-      return localStorage.getItem(TOKEN_KEY) || "";
-    }
-
-    function encodeRepoPath(path) {
-      return path.split("/").map(encodeURIComponent).join("/");
-    }
+    function getToken() { return localStorage.getItem(TOKEN_KEY) || ""; }
+    function encodeRepoPath(path) { return path.split("/").map(encodeURIComponent).join("/"); }
+    function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
     function formatBytes(bytes) {
       if (!bytes && bytes !== 0) return "";
       if (bytes < 1024) return `${bytes} B`;
       const units = ["KB", "MB", "GB"];
-      let v = bytes / 1024;
-      let i = 0;
+      let v = bytes / 1024, i = 0;
       while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
       return `${v.toFixed(v >= 10 ? 1 : 2)} ${units[i]}`;
     }
@@ -800,27 +523,369 @@
       el.textContent = msg;
       el.className = `toast show ${type}`;
       clearTimeout(el._timer);
-      el._timer = setTimeout(() => { el.className = "toast"; }, 3600);
+      el._timer = setTimeout(() => { el.className = "toast"; }, 4200);
     }
 
     function updateAuthUI() {
       const connected = Boolean(getToken());
-      const badge = document.getElementById("authBadge");
-      const label = document.getElementById("authLabel");
-      const btn = document.getElementById("tokenBtn");
-      badge.classList.toggle("connected", connected);
-      label.textContent = connected ? "Upload enabled" : "Read-only mode";
-      btn.textContent = connected ? "Token Connected" : "Connect GitHub Token";
+      document.getElementById("authBadge").classList.toggle("connected", connected);
+      document.getElementById("authLabel").textContent = connected ? "Upload enabled" : "Read-only mode";
+      document.getElementById("tokenBtn").textContent = connected ? "Token Connected" : "Connect GitHub Token";
     }
 
     function ghHeaders(extra = {}) {
-      const headers = {
-        Accept: "application/vnd.github+json",
-        ...extra,
-      };
+      const headers = { Accept: "application/vnd.github+json", ...extra };
       const token = getToken();
       if (token) headers.Authorization = `Bearer ${token}`;
       return headers;
+    }
+
+    function isRetryableStatus(status) {
+      return status === 0 || status === 408 || status === 409 || status === 422 || status === 429 || status >= 500;
+    }
+
+    async function ghFetchJson(url, opts = {}, retries = MAX_RETRIES) {
+      let lastErr;
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          const res = await fetch(url, {
+            ...opts,
+            headers: ghHeaders(opts.headers || {}),
+          });
+          if (res.ok) return await res.json();
+
+          const data = await res.json().catch(() => ({}));
+          const msg = data.message || `HTTP ${res.status}`;
+          if (res.status === 401) throw Object.assign(new Error("Invalid GitHub token (401). Reconnect it."), { noRetry: true });
+          if (res.status === 403 && !msg.toLowerCase().includes("rate limit")) {
+            throw Object.assign(new Error(`Token lacks write access (403): ${msg}`), { noRetry: true });
+          }
+
+          lastErr = new Error(msg);
+          if (!isRetryableStatus(res.status) || attempt === retries) throw lastErr;
+
+          const retryAfter = Number(res.headers.get("Retry-After")) || 0;
+          const delay = retryAfter ? retryAfter * 1000 : Math.min(8000, 900 * (2 ** attempt)) + Math.random() * 400;
+          await sleep(delay);
+        } catch (err) {
+          lastErr = err;
+          if (err.noRetry || attempt === retries) throw err;
+          await sleep(Math.min(8000, 900 * (2 ** attempt)) + Math.random() * 400);
+        }
+      }
+      throw lastErr;
+    }
+
+    // Optional in-browser resize for oversized photos only (never touches videos)
+    async function maybeOptimizeFile(file) {
+      const enabled = document.getElementById("optimizePhotosToggle").checked;
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+      if (!enabled || !IMAGE_EXTS.has(ext) || file.size <= OPTIMIZE_THRESHOLD_BYTES) {
+        return file;
+      }
+      try {
+        const bitmap = await createImageBitmap(file);
+        const scale = Math.min(1, OPTIMIZE_MAX_DIM / Math.max(bitmap.width, bitmap.height));
+        const w = Math.round(bitmap.width * scale);
+        const h = Math.round(bitmap.height * scale);
+        const canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        canvas.getContext("2d").drawImage(bitmap, 0, 0, w, h);
+        bitmap.close();
+        const outType = ext === "png" ? "image/png" : "image/jpeg";
+        const blob = await new Promise(r => canvas.toBlob(r, outType, 0.92));
+        if (blob && blob.size < file.size) {
+          return new File([blob], file.name, { type: outType });
+        }
+      } catch {
+        // Fallback silently to original file
+      }
+      return file;
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || "");
+          const idx = result.indexOf(",");
+          resolve(idx >= 0 ? result.slice(idx + 1) : result);
+        };
+        reader.onerror = () => reject(reader.error || new Error("Failed to read file"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Upload a single Git Blob using XHR for real byte-level upload progress + automatic retry
+    async function uploadBlobWithProgress(file, onProgress, onStatus) {
+      if (file.size > GITHUB_FILE_LIMIT_BYTES) {
+        throw Object.assign(new Error(`Exceeds GitHub 100 MB limit (${formatBytes(file.size)})`), { noRetry: true });
+      }
+
+      onStatus("Preparing…", "");
+      const prepared = await maybeOptimizeFile(file);
+      const base64 = await fileToBase64(prepared);
+      const payload = JSON.stringify({ content: base64, encoding: "base64" });
+
+      let lastErr;
+      for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+        if (attempt > 0) {
+          onStatus(`Retrying (${attempt}/${MAX_RETRIES})…`, "warn");
+          await sleep(Math.min(8000, 1200 * (2 ** (attempt - 1))) + Math.random() * 400);
+        }
+
+        try {
+          const result = await new Promise((resolve, reject) => {
+            const xhr = new XMLHttpRequest();
+            xhr.open("POST", `${API_BASE}/git/blobs`, true);
+            xhr.timeout = 180000; // 3 min per file
+            xhr.setRequestHeader("Accept", "application/vnd.github+json");
+            xhr.setRequestHeader("Content-Type", "application/json");
+            xhr.setRequestHeader("Authorization", `Bearer ${getToken()}`);
+
+            xhr.upload.onprogress = (e) => {
+              if (e.lengthComputable) {
+                const frac = Math.min(1, e.loaded / e.total);
+                onProgress(frac);
+                onStatus(`${Math.round(frac * 100)}%`, "");
+              }
+            };
+
+            xhr.onload = () => {
+              if (xhr.status >= 200 && xhr.status < 300) {
+                try {
+                  const data = JSON.parse(xhr.responseText);
+                  resolve({ sha: data.sha, size: prepared.size, optimized: prepared.size < file.size });
+                } catch {
+                  reject(new Error("Invalid response from GitHub"));
+                }
+              } else {
+                let msg = `HTTP ${xhr.status}`;
+                try { msg = JSON.parse(xhr.responseText).message || msg; } catch {}
+                const err = new Error(msg);
+                err.status = xhr.status;
+                if (xhr.status === 401 || (xhr.status === 403 && !msg.toLowerCase().includes("rate limit"))) {
+                  err.noRetry = true;
+                }
+                reject(err);
+              }
+            };
+            xhr.onerror = () => reject(Object.assign(new Error("Network error"), { status: 0 }));
+            xhr.ontimeout = () => reject(Object.assign(new Error("Upload timed out"), { status: 408 }));
+            xhr.send(payload);
+          });
+
+          onProgress(1);
+          onStatus(result.optimized ? `✓ Ready (${formatBytes(result.size)})` : "✓ Ready", "ok");
+          return result;
+        } catch (err) {
+          lastErr = err;
+          if (err.noRetry || !isRetryableStatus(err.status ?? 0) || attempt === MAX_RETRIES) {
+            throw err;
+          }
+        }
+      }
+      throw lastErr;
+    }
+
+    // Commit all uploaded blobs in ONE atomic commit (with automatic ref-conflict retry!)
+    async function commitBlobsAtomically(folderPath, entries) {
+      const commitMessage = entries.length === 1
+        ? `Upload ${entries[0].name} to ${folderPath}/`
+        : `Upload ${entries.length} files to ${folderPath}/`;
+
+      for (let attempt = 0; attempt < 4; attempt++) {
+        // 1. Get latest branch ref
+        const refData = await ghFetchJson(`${API_BASE}/git/ref/heads/${encodeURIComponent(BRANCH)}?t=${Date.now()}`);
+        const latestCommitSha = refData.object.sha;
+
+        // 2. Get base tree SHA
+        const commitData = await ghFetchJson(`${API_BASE}/git/commits/${latestCommitSha}`);
+        const baseTreeSha = commitData.tree.sha;
+
+        // 3. Create new tree adding/replacing all uploaded files
+        const treePayload = {
+          base_tree: baseTreeSha,
+          tree: entries.map(e => ({
+            path: `${folderPath}/${e.name}`,
+            mode: "100644",
+            type: "blob",
+            sha: e.sha,
+          })),
+        };
+        const newTree = await ghFetchJson(`${API_BASE}/git/trees`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(treePayload),
+        });
+
+        // 4. Create single commit
+        const newCommit = await ghFetchJson(`${API_BASE}/git/commits`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: commitMessage,
+            tree: newTree.sha,
+            parents: [latestCommitSha],
+          }),
+        });
+
+        // 5. Fast-forward branch ref
+        const res = await fetch(`${API_BASE}/git/refs/heads/${encodeURIComponent(BRANCH)}`, {
+          method: "PATCH",
+          headers: ghHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({ sha: newCommit.sha, force: false }),
+        });
+
+        if (res.ok) return newCommit;
+        if ((res.status === 409 || res.status === 422) && attempt < 3) {
+          await sleep(600 + Math.random() * 500);
+          continue;
+        }
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.message || `Failed to update branch (${res.status})`);
+      }
+      throw new Error("Could not update branch after retries due to concurrent edits.");
+    }
+
+    // Parallel batch uploader with live queue UI
+    async function uploadFiles(key, fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+
+      if (!getToken()) {
+        showToast("Connect a GitHub Token first to upload from this page.", "error");
+        openModal("tokenModal");
+        return;
+      }
+
+      if (isUploading[key]) {
+        showToast("An upload is already running for this folder — please wait a moment.", "error");
+        return;
+      }
+
+      isUploading[key] = true;
+      failedQueue[key] = [];
+
+      const cfg = FOLDERS[key];
+      const queueEl = document.getElementById(cfg.queueEl);
+      const titleEl = document.getElementById(cfg.titleEl);
+      const pctEl = document.getElementById(cfg.pctEl);
+      const barWrap = document.getElementById(cfg.barWrapEl);
+      const barEl = document.getElementById(cfg.barEl);
+      const itemsEl = document.getElementById(cfg.itemsEl);
+      const retryRow = document.getElementById(cfg.retryRowEl);
+
+      queueEl.classList.add("active");
+      barWrap.className = "bar";
+      retryRow.classList.remove("show");
+      itemsEl.innerHTML = "";
+      barEl.style.width = "0%";
+      pctEl.textContent = "0%";
+      titleEl.textContent = `Uploading 0/${files.length} (parallel)…`;
+
+      const totalBytes = files.reduce((sum, f) => sum + Math.max(1, f.size), 0);
+      const fileProgress = new Array(files.length).fill(0);
+      const startTime = performance.now();
+
+      const updateOverall = (doneCount, labelOverride) => {
+        const uploadedBytes = files.reduce((sum, f, idx) => sum + Math.max(1, f.size) * fileProgress[idx], 0);
+        const pct = Math.min(99, Math.round((uploadedBytes / totalBytes) * 100));
+        const elapsedSec = Math.max(0.5, (performance.now() - startTime) / 1000);
+        const mbps = (uploadedBytes / (1024 * 1024)) / elapsedSec;
+        barEl.style.width = `${labelOverride === "done" ? 100 : pct}%`;
+        pctEl.textContent = labelOverride === "done" ? "100%" : `${pct}%`;
+        if (!labelOverride) {
+          titleEl.textContent = `Uploading ${doneCount}/${files.length} · ${mbps.toFixed(1)} MB/s`;
+        }
+      };
+
+      // Build queue UI rows
+      const rowStatusEls = files.map((file) => {
+        const row = document.createElement("div");
+        row.className = "queue-item";
+        const top = document.createElement("div");
+        top.className = "queue-item-top";
+        const name = document.createElement("span");
+        name.className = "queue-item-name";
+        name.textContent = `${file.name} (${formatBytes(file.size)})`;
+        name.title = file.name;
+        const st = document.createElement("span");
+        st.className = "queue-status";
+        st.textContent = "Queued";
+        top.append(name, st);
+        row.append(top);
+        itemsEl.append(row);
+        return st;
+      });
+
+      const uploadedEntries = [];
+      let completed = 0;
+      let cursor = 0;
+
+      const worker = async () => {
+        while (true) {
+          const idx = cursor++;
+          if (idx >= files.length) break;
+          const file = files[idx];
+          const stEl = rowStatusEls[idx];
+
+          try {
+            const blob = await uploadBlobWithProgress(
+              file,
+              (frac) => { fileProgress[idx] = frac; updateOverall(completed); },
+              (text, cls) => { stEl.textContent = text; stEl.className = `queue-status ${cls}`; }
+            );
+            uploadedEntries.push({ name: file.name, sha: blob.sha });
+          } catch (err) {
+            stEl.textContent = `✕ ${err.message}`;
+            stEl.className = "queue-status err";
+            failedQueue[key].push(file);
+          } finally {
+            completed++;
+            updateOverall(completed);
+          }
+        }
+      };
+
+      const workers = Array.from({ length: Math.min(CONCURRENCY, files.length) }, () => worker());
+      await Promise.all(workers);
+
+      // Commit all successful uploads in a single atomic commit
+      if (uploadedEntries.length > 0) {
+        titleEl.textContent = `Committing ${uploadedEntries.length} file${uploadedEntries.length === 1 ? "" : "s"} atomically…`;
+        try {
+          await commitBlobsAtomically(cfg.path, uploadedEntries);
+          const totalSec = ((performance.now() - startTime) / 1000).toFixed(1);
+          barEl.style.width = "100%";
+          pctEl.textContent = "100%";
+          barWrap.className = failedQueue[key].length ? "bar" : "bar done";
+          titleEl.textContent = `✓ Saved ${uploadedEntries.length} file${uploadedEntries.length === 1 ? "" : "s"} in ${totalSec}s`;
+          showToast(`Uploaded ${uploadedEntries.length} file${uploadedEntries.length === 1 ? "" : "s"} to ${cfg.path}/ (${totalSec}s)`, "success");
+          await fetchFolder(key);
+        } catch (err) {
+          barWrap.className = "bar error";
+          titleEl.textContent = `Commit failed: ${err.message}`;
+          showToast(`Commit failed: ${err.message}`, "error");
+          // Put all files back for one-click retry
+          failedQueue[key] = files.slice();
+        }
+      } else {
+        barWrap.className = "bar error";
+        titleEl.textContent = "All uploads failed — tap Retry Failed";
+      }
+
+      if (failedQueue[key].length > 0) {
+        retryRow.classList.add("show");
+      } else {
+        setTimeout(() => {
+          if (!isUploading[key] && failedQueue[key].length === 0) {
+            queueEl.classList.remove("active");
+          }
+        }, 3500);
+      }
+
+      isUploading[key] = false;
     }
 
     async function fetchFolder(key) {
@@ -829,9 +894,8 @@
       const countEl = document.getElementById(cfg.countEl);
 
       try {
-        const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodeRepoPath(cfg.path)}?ref=${encodeURIComponent(BRANCH)}&t=${Date.now()}`;
+        const url = `${API_BASE}/contents/${encodeRepoPath(cfg.path)}?ref=${encodeURIComponent(BRANCH)}&t=${Date.now()}`;
         const res = await fetch(url, { headers: ghHeaders() });
-
         if (!res.ok) {
           if (res.status === 404) {
             countEl.textContent = "0";
@@ -842,9 +906,7 @@
         }
 
         const items = await res.json();
-        const files = (Array.isArray(items) ? items : [])
-          .filter(f => f.type === "file" && f.name !== ".gitkeep");
-
+        const files = (Array.isArray(items) ? items : []).filter(f => f.type === "file" && f.name !== ".gitkeep");
         countEl.textContent = String(files.length);
 
         if (files.length === 0) {
@@ -925,119 +987,18 @@
       btn.textContent = "↻ Refresh";
     }
 
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const result = String(reader.result || "");
-          const comma = result.indexOf(",");
-          resolve(comma >= 0 ? result.slice(comma + 1) : result);
-        };
-        reader.onerror = () => reject(reader.error || new Error("Failed to read file"));
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function getExistingSha(repoPath) {
-      const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodeRepoPath(repoPath)}?ref=${encodeURIComponent(BRANCH)}`;
-      const res = await fetch(url, { headers: ghHeaders() });
-      if (res.ok) {
-        const data = await res.json();
-        return data.sha;
-      }
-      return undefined;
-    }
-
-    async function uploadFiles(key, fileList) {
-      const files = Array.from(fileList || []);
-      if (!files.length) return;
-
-      if (!getToken()) {
-        showToast("Connect a GitHub Token first to upload from this page.", "error");
-        openModal("tokenModal");
-        return;
-      }
-
-      const cfg = FOLDERS[key];
-      const prog = document.getElementById(cfg.progEl);
-      const progText = document.getElementById(cfg.progTextEl);
-      const progBar = document.getElementById(cfg.progBarEl);
-      prog.classList.add("active");
-
-      let uploaded = 0;
-      for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        const sizeMB = file.size / (1024 * 1024);
-
-        if (sizeMB > GITHUB_FILE_LIMIT_MB) {
-          showToast(`${file.name} exceeds GitHub's 100 MB limit (${sizeMB.toFixed(1)} MB).`, "error");
-          continue;
-        }
-        if (sizeMB > MAX_API_UPLOAD_MB) {
-          showToast(`${file.name} is ${sizeMB.toFixed(1)} MB — browser API uploads may fail over ${MAX_API_UPLOAD_MB} MB.`, "error");
-        }
-
-        progText.textContent = `Uploading ${i + 1}/${files.length}: ${file.name} (${formatBytes(file.size)})…`;
-        progBar.style.width = `${Math.round(((i + 0.25) / files.length) * 100)}%`;
-
-        try {
-          const content = await fileToBase64(file);
-          const repoPath = `${cfg.path}/${file.name}`;
-          const sha = await getExistingSha(repoPath);
-          const payload = {
-            message: `Upload ${file.name} to ${cfg.path}/`,
-            content,
-            branch: BRANCH,
-          };
-          if (sha) payload.sha = sha;
-
-          const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodeRepoPath(repoPath)}`;
-          const res = await fetch(url, {
-            method: "PUT",
-            headers: ghHeaders({ "Content-Type": "application/json" }),
-            body: JSON.stringify(payload),
-          });
-
-          if (!res.ok) {
-            const errData = await res.json().catch(() => ({}));
-            throw new Error(errData.message || `HTTP ${res.status}`);
-          }
-
-          uploaded++;
-          progBar.style.width = `${Math.round(((i + 1) / files.length) * 100)}%`;
-        } catch (err) {
-          showToast(`Failed to upload ${file.name}: ${err.message}`, "error");
-        }
-      }
-
-      setTimeout(() => {
-        prog.classList.remove("active");
-        progBar.style.width = "0%";
-      }, 600);
-
-      if (uploaded > 0) {
-        showToast(`Uploaded ${uploaded} file${uploaded === 1 ? "" : "s"} to ${cfg.path}/`, "success");
-        await fetchFolder(key);
-      }
-    }
-
     async function deleteFile(key, file) {
       if (!confirm(`Delete "${file.name}" from ${FOLDERS[key].path}/ on GitHub?`)) return;
       try {
-        const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodeRepoPath(file.path)}`;
-        const res = await fetch(url, {
+        await ghFetchJson(`${API_BASE}/contents/${encodeRepoPath(file.path)}`, {
           method: "DELETE",
-          headers: ghHeaders({ "Content-Type": "application/json" }),
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             message: `Delete ${file.name} from ${FOLDERS[key].path}/`,
             sha: file.sha,
             branch: BRANCH,
           }),
         });
-        if (!res.ok) {
-          const errData = await res.json().catch(() => ({}));
-          throw new Error(errData.message || `HTTP ${res.status}`);
-        }
         showToast(`Deleted ${file.name}`, "success");
         await fetchFolder(key);
       } catch (err) {
@@ -1059,34 +1020,29 @@
         input.value = "";
       });
       ["dragenter", "dragover"].forEach(evt => {
-        drop.addEventListener(evt, (e) => {
-          e.preventDefault();
-          drop.classList.add("dragover");
-        });
+        drop.addEventListener(evt, (e) => { e.preventDefault(); drop.classList.add("dragover"); });
       });
       ["dragleave", "drop"].forEach(evt => {
-        drop.addEventListener(evt, (e) => {
-          e.preventDefault();
-          drop.classList.remove("dragover");
-        });
+        drop.addEventListener(evt, (e) => { e.preventDefault(); drop.classList.remove("dragover"); });
       });
-      drop.addEventListener("drop", (e) => {
-        uploadFiles(key, e.dataTransfer?.files);
+      drop.addEventListener("drop", (e) => uploadFiles(key, e.dataTransfer?.files));
+
+      document.getElementById(cfg.retryBtnEl).addEventListener("click", () => {
+        const retryList = failedQueue[key].slice();
+        if (retryList.length) uploadFiles(key, retryList);
+      });
+      document.getElementById(cfg.dismissBtnEl).addEventListener("click", () => {
+        failedQueue[key] = [];
+        document.getElementById(cfg.queueEl).classList.remove("active");
       });
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.add("open");
-    }
-
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) {
-      const modal = document.getElementById(id);
-      modal.classList.remove("open");
+      document.getElementById(id).classList.remove("open");
       if (id === "previewModal") {
         const video = document.getElementById("previewVideo");
-        video.pause();
-        video.removeAttribute("src");
-        video.load();
+        video.pause(); video.removeAttribute("src"); video.load();
       }
     }
 
@@ -1095,31 +1051,31 @@
       const video = document.getElementById("previewVideo");
       video.src = rawUrl;
       const dl = document.getElementById("previewDownload");
-      dl.href = rawUrl;
-      dl.download = name;
+      dl.href = rawUrl; dl.download = name;
       openModal("previewModal");
     }
 
-    // Event bindings
+    // Bindings
+    const optToggle = document.getElementById("optimizePhotosToggle");
+    optToggle.checked = localStorage.getItem(OPTIMIZE_KEY) === "1";
+    optToggle.addEventListener("change", () => {
+      localStorage.setItem(OPTIMIZE_KEY, optToggle.checked ? "1" : "0");
+    });
+
     document.getElementById("refreshBtn").addEventListener("click", refreshAll);
     document.getElementById("tokenBtn").addEventListener("click", () => {
       document.getElementById("tokenInput").value = getToken();
       openModal("tokenModal");
     });
-
     document.getElementById("saveTokenBtn").addEventListener("click", () => {
       const val = document.getElementById("tokenInput").value.trim();
-      if (!val) {
-        showToast("Paste a GitHub Personal Access Token first.", "error");
-        return;
-      }
+      if (!val) { showToast("Paste a GitHub Personal Access Token first.", "error"); return; }
       localStorage.setItem(TOKEN_KEY, val);
       updateAuthUI();
       closeModal("tokenModal");
       showToast("GitHub token saved locally in this browser.", "success");
       refreshAll();
     });
-
     document.getElementById("clearTokenBtn").addEventListener("click", () => {
       localStorage.removeItem(TOKEN_KEY);
       document.getElementById("tokenInput").value = "";
@@ -1128,17 +1084,12 @@
       showToast("Token removed. Switched back to read-only mode.");
       refreshAll();
     });
-
     document.querySelectorAll("[data-close]").forEach(btn => {
       btn.addEventListener("click", () => closeModal(btn.dataset.close));
     });
-
     document.querySelectorAll(".modal-backdrop").forEach(bd => {
-      bd.addEventListener("click", (e) => {
-        if (e.target === bd) closeModal(bd.id);
-      });
+      bd.addEventListener("click", (e) => { if (e.target === bd) closeModal(bd.id); });
     });
-
     document.querySelectorAll("[data-copy]").forEach(btn => {
       btn.addEventListener("click", async () => {
         const text = document.getElementById(btn.dataset.copy).textContent;
