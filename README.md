@@ -6,13 +6,17 @@ Configured according to the **AI Video Editing Playbook** for automated video ed
 
 ```
 .
-├── RAW footage/      # Drop unedited videos, photos, screenshots, screen recordings, or voiceovers here
-├── Reference/        # Drop 3–5 sample Reels, Shorts, or YouTube videos showing your target edit style
-├── export/           # Final rendered .mp4 outputs are saved here
-├── .venv/            # Isolated local Python environment for editing dependencies
-├── requirements.txt  # Reproducible Python package list
+├── RAW footage/          # Raw videos/photos (synced from Google Drive via scripts/sync_drive.py)
+├── Reference/            # Drop 3–5 sample Reels, Shorts, or YouTube videos showing your target edit style
+├── export/               # Final rendered .mp4 outputs are saved here
+├── scripts/sync_drive.py # Pulls latest files from Google Drive RAW footage folder into RAW footage/
+├── .venv/                # Isolated local Python environment for editing dependencies
+├── requirements.txt      # Reproducible Python package list
 └── LICENSE
 ```
+
+> **Google Drive RAW footage folder:** https://drive.google.com/drive/folders/1yLWtpiCtJud5Ohdn2C71Mg4EkGETDIpZ  
+> Run `python3 scripts/sync_drive.py` before editing to pull new uploads automatically with no 100 MB GitHub file limit.
 
 > Keep raw clips and reference clips separated in their own folders so reference footage is never mixed into your timeline by mistake.
 
